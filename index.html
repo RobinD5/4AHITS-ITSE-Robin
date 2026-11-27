@@ -3,96 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Ryuk Ransomware – Arbeitsbericht</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.8.1/github-markdown-light.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.8.1/github-markdown-dark.css" media="(prefers-color-scheme: dark)">
   <style>
-    :root { color-scheme: light dark; --bg:#f4f6f8; --card:#fff; --text:#222; --muted:#59636e; --accent:#6f42c1; --code:#20242a; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.65; background:var(--bg); color:var(--text); }
-    main { max-width:900px; margin:40px auto; padding:34px 44px; background:var(--card); border-radius:14px; box-shadow:0 8px 30px rgba(0,0,0,.08); }
-    h1,h2,h3 { line-height:1.25; }
-    h1 { color:var(--accent); border-bottom:3px solid var(--accent); padding-bottom:.35em; }
-    h2 { margin-top:1.7em; }
-    h3 { color:var(--accent); }
-    hr { border:0; border-top:1px solid #ccd3da; margin:2em 0; }
-    ul { padding-left:1.4em; }
-    li { margin:.55em 0; }
-    li ul { margin:.35em 0 .8em; }
-    img { display:block; max-width:100%; height:auto; margin:1.2em auto; border-radius:8px; }
-    pre { overflow-x:auto; background:var(--code); color:#f8f8f2; padding:18px; border-radius:8px; }
-    code { font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace; }
-    a { color:#7650b3; }
-    .meta { color:var(--muted); margin-top:-.7em; }
-    @media (prefers-color-scheme:dark) { :root { --bg:#17191c; --card:#22252a; --text:#ececec; --muted:#b2bac5; --code:#111318; } a { color:#b99ee8; } }
-    @media (max-width:700px) { main { margin:0; padding:24px 18px; border-radius:0; } }
+    body { box-sizing: border-box; max-width: 1012px; margin: 0 auto; padding: 45px 32px; }
+    .markdown-body { background: transparent; }
+    #status { color: #57606a; }
+    @media (max-width: 767px) { body { padding: 24px 16px; } }
   </style>
 </head>
 <body>
-<main>
-  <h1>Ryuk Ransomware</h1>
-  <h2>Arbeitsbericht ITSE-Labor</h2>
-  <p class="meta">4AHITS Robin Dicker · 05.10.2026</p>
+  <main id="content" class="markdown-body" aria-live="polite">
+    <p id="status">Arbeitsbericht wird geladen …</p>
+  </main>
 
-  <hr>
-  <h2>Übung Ryuk Ransomware</h2>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script>
+    async function loadReport() {
+      const content = document.getElementById('content');
 
-  <h3>Angreifer Ablauf</h3>
-  <ul>
-    <li><strong>Warum AES-256-CBC für das Verschlüsseln der einzelnen Dateien?</strong><ul><li>Symmetrischer Algorithmus → schnelle und effiziente Verschlüsselung.</li></ul></li>
-    <li><strong>Warum ein AES-Key für jede Datei?</strong><ul><li>Wenn jede Datei einen eigenen Schlüssel hat, ist es nicht so schlimm, wenn ein Schlüssel kompromittiert wird.</li></ul></li>
-    <li><strong>Warum den AES-Key mit RSA verschlüsseln?</strong><ul><li>AES übernimmt die großen Daten → RSA verschlüsselt nur den AES-Key, damit es sicher und schnell ist.</li></ul></li>
-    <li><strong>Warum am Ende an die Datei angehängt?</strong><ul><li>Damit bekannt ist, welche Datei zu welchem Schlüssel gehört.</li></ul></li>
-    <li><strong>Warum wird der victim RSA private key mit AES verschlüsselt?</strong><ul><li>Damit jemand lokal auf dem PC den Schlüssel nicht einfach finden kann.</li></ul></li>
-    <li><strong>Warum wird ein globaler RSA-Key verwendet, um den AES victim key zu verschlüsseln?</strong><ul><li>Damit der gleiche Schlüssel für mehrere Opfer verwendet werden kann.</li></ul></li>
-  </ul>
+      try {
+        const response = await fetch('./ArbeitsberichtRyuk.md');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-  <hr>
-  <h3>Skizze</h3>
-  <img src="Image.jfif" alt="Skizze zu Ryuk Ransomware">
+        const markdown = await response.text();
+        const html = marked.parse(markdown);
+        content.innerHTML = DOMPurify.sanitize(html);
+      } catch (error) {
+        content.innerHTML = '<p>Der Arbeitsbericht konnte nicht geladen werden. Bitte lade die Seite erneut.</p>';
+        console.error('Arbeitsbericht konnte nicht geladen werden:', error);
+      }
+    }
 
-  <hr>
-  <h3>Ryuk – Red Team</h3>
-  <p><strong>Skript:</strong></p>
-  <pre><code>#!/usr/bin/env bash
-DIR="./testdata"
-DATEI="$DIR/ryuk.txt"
-
-mkdir -p "$DIR"
-touch "$DIR/datei1.txt" "$DIR/datei2.txt" "$DIR/datei3.txt"
-
-echo "Ryuk Encryption oder so" &gt; "$DATEI"
-
-for file in "$DIR"/*; do
-    if [[ -f "$file" ]]; then
-    openssl enc -aes-256-cbc -salt -pbkdf2 \
-    -in "$file" \
-    -out "$file.enc"
-    rm "$file"
-    fi
-done
-
-echo
-echo "========================================"
-echo "              RYUK"
-echo "========================================"
-echo "Ihre Dateien sind verschlüsselt"
-echo "Überweisen Sie x€ an Bitcoin-Adresse x"
-echo "Sonst rechnen Sie mit Veröffentlichung der Dateien"
-echo "========================================"</code></pre>
-
-  <p><strong>Anwendung:</strong></p>
-  <pre><code>nano ryuk_test
-chmod +x ryuk_test
-./ryuk_test
-ls -l ./testdata</code></pre>
-  <p>Nicht weiter gekommen, weil ich an einem der Montage, an denen wir ITSE hatten, gefehlt habe.</p>
-
-  <hr>
-  <h3>Quellen</h3>
-  <p>
-    <a href="https://research.checkpoint.com/2018/ryuk-ransomware-targeted-campaign-break/">Checkpoint Research – Ryuk-Ransomware Campaign</a><br>
-    <a href="https://crowdstrike.com/en-us/blog/big-game-hunting-with-ryuk-another-lucrative-targeted-ransomware/">CrowdStrike – Ryuk: Big Game Hunting</a><br>
-    Und etwas KI beim Recherchieren zu Befehlen &amp; der Skizze
-  </p>
-</main>
+    loadReport();
+  </script>
 </body>
 </html>
