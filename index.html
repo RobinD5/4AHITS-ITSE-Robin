@@ -3,26 +3,128 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Arbeitsberichte aus dem ITSE-Labor von Robin Dicker.">
-  <title>ITSE-Labor | Robin Dicker</title>
+  <meta name="description" content="Arbeitsbericht zum ITSE-Labor über Ryuk-Ransomware.">
+  <title>Arbeitsbericht: Ryuk-Ransomware | ITSE-Labor</title>
   <style>
-    body { max-width:760px; margin:4rem auto; padding:0 1.25rem; font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif; color:#172033; background:#f4f6fa; }
-    main { background:white; padding:clamp(1.5rem,5vw,3rem); border:1px solid #dce3ed; border-radius:14px; }
-    a { color:#174ea6; }
-    li { margin:.7rem 0; }
-    .note { padding:1rem; background:#eef4ff; border-left:4px solid #174ea6; }
+    :root { --ink:#172033; --muted:#586579; --blue:#174ea6; --pale:#eef4ff; --line:#dce3ed; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f4f6fa; color:var(--ink); font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    header { background:#102a56; color:white; padding:3rem 1.25rem 2.5rem; }
+    main { max-width:900px; margin:2rem auto; padding:0 1rem; }
+    article { background:white; border:1px solid var(--line); border-radius:14px; padding:clamp(1.25rem,4vw,2.5rem); box-shadow:0 8px 28px #15294b0d; }
+    .wrap { max-width:900px; margin:auto; }
+    h1 { margin:0; font-size:clamp(2rem,5vw,3rem); line-height:1.15; }
+    h2 { margin-top:2.2rem; padding-bottom:.35rem; border-bottom:1px solid var(--line); }
+    h3 { margin-top:1.5rem; }
+    header p { color:#d5e2ff; margin:.5rem 0 0; }
+    a { color:var(--blue); }
+    .notice { padding:1rem 1.1rem; background:var(--pale); border-left:4px solid var(--blue); border-radius:6px; }
+    .meta { color:var(--muted); }
+    .table-wrap { overflow-x:auto; }
+    table { border-collapse:collapse; width:100%; min-width:620px; }
+    th, td { border:1px solid var(--line); padding:.65rem; text-align:left; vertical-align:top; }
+    th { background:#f2f5fa; }
+    footer { color:var(--muted); text-align:center; padding:1rem; }
+    @media print { body { background:white; } header { background:white; color:var(--ink); padding:1rem 0; } header p { color:var(--muted); } article { border:0; box-shadow:none; padding:0; } main { margin:0 auto; } }
   </style>
 </head>
-<body><main>
-  <h1>ITSE-Labor – Arbeitsberichte</h1>
-  <p>Arbeitsberichte von Robin Dicker, 4AHITS.</p>
-  <ul>
-    <li><a href="ryuk.html">Arbeitsbericht: Ryuk-Ransomware (Webseite)</a></li>
-    <li><a href="ArbeitsberichtRyuk.md">ArbeitsberichtRyuk.md (Markdown)</a></li>
-    <li><a href="Arbeitsbericht1.md">Arbeitsbericht 1</a></li>
-    <li><a href="Arbeitsbericht2.md">Arbeitsbericht 2</a></li>
-    <li><a href="Arbeitsbericht3.md">Arbeitsbericht 3</a></li>
-  </ul>
-  <p class="note"><strong>Hinweis:</strong> Vor der Abgabe die praktischen Beobachtungen und Screenshots im Ryuk-Bericht ergänzen. Ungetestete Resultate sind nicht als durchgeführt einzutragen.</p>
-</main></body>
+<body>
+  <header><div class="wrap">
+    <h1>Arbeitsbericht: Ryuk-Ransomware</h1>
+    <p>ITSE-Labor · 4AHITS · Robin Dicker · 27.11.2026</p>
+  </div></header>
+
+  <main><article>
+    <p class="meta"><strong>Aufgabenstellung:</strong> <a href="https://www.franzmatejka.at/htl/doc/ITSI/lab/ransom_ryuk/01_ryuk.html" target="_blank" rel="noopener">Ryuk-Labor</a> · <a href="https://www.franzmatejka.at/htl/doc/ITSI_3/abgaben.html" target="_blank" rel="noopener">Abgabehinweise ITSI 3</a></p>
+
+    <p class="notice"><strong>Hinweis:</strong> Dieser Bericht dokumentiert die Theorie und einen sicheren Analyseansatz. Es wurde keine echte Schadsoftware ausgeführt. Praktische Ergebnisse und Screenshots müssen nach dem eigenen, freigegebenen Laborversuch ergänzt werden. Nicht durchgeführte Schritte werden nicht als durchgeführt dargestellt.</p>
+
+    <h2>Ziel der Übung</h2>
+    <p>Ziel ist, die Funktionsweise und Auswirkungen von Ransomware am Beispiel Ryuk zu verstehen, einen sicheren Analyseansatz zu beschreiben und geeignete Schutz- und Reaktionsmaßnahmen zu erläutern. Im Mittelpunkt stehen Analyse und Verteidigung – nicht das Erstellen oder Verbreiten von Schadsoftware.</p>
+
+    <h2>Theorie</h2>
+    <h3>Was ist Ransomware?</h3>
+    <p>Ransomware ist Schadsoftware, die den Zugriff auf Daten oder Systeme einschränkt und anschließend Lösegeld fordert. Bei dateiverschlüsselnder Ransomware werden Dateien unlesbar gemacht. Eine Zahlung garantiert weder die Wiederherstellung der Daten noch die Löschung möglicherweise gestohlener Daten.</p>
+
+    <h3>Ryuk</h3>
+    <p>Ryuk ist eine seit 2018 bekannte Ransomware-Familie, die vor allem bei gezielten Angriffen auf Organisationen eingesetzt wurde. Angreifer verschafften sich häufig zunächst Zugang zu einem Netzwerk und breiteten sich anschließend weiter aus, bevor sie Daten verschlüsselten. Dadurch konnten mehrere Systeme und gemeinsam genutzte Ressourcen betroffen sein.</p>
+    <p>Dateiverschlüsselnde Ransomware verwendet häufig eine schnelle symmetrische Verschlüsselung für Dateien und ein asymmetrisches Verfahren zum Schutz des Schlüssels. Ohne den passenden Schlüssel kann eine Wiederherstellung schwierig oder unmöglich sein. Die konkreten Abläufe können je nach Variante unterschiedlich sein.</p>
+
+    <h3>Mögliche Auswirkungen</h3>
+    <ul>
+      <li>Dateien und gemeinsam genutzte Daten sind nicht mehr verfügbar.</li>
+      <li>Geschäfts- und Schulabläufe können ausfallen.</li>
+      <li>Wiederherstellung und Untersuchung verursachen Zeit- und Kostenaufwand.</li>
+      <li>Bei Datendiebstahl können Datenschutz- und Meldepflichten betroffen sein.</li>
+      <li>Eine Lösegeldzahlung ist keine verlässliche Wiederherstellungsstrategie.</li>
+    </ul>
+
+    <h3>Erkennungsmerkmale und Grenzen</h3>
+    <p>Mögliche Hinweise sind ungewöhnliche Änderungen vieler Dateien in kurzer Zeit, unerwartete Zugriffe auf freigegebene Ordner, Erpressernachrichten oder Sicherheitsmeldungen. Einzelne Hinweise beweisen keinen Ryuk-Befall. Für eine belastbare Zuordnung ist eine fachkundige Untersuchung erforderlich.</p>
+
+    <h2>Sicherer Analyse- und Laboransatz</h2>
+    <p>Eine Untersuchung darf nur in einer ausdrücklich vorgesehenen, isolierten und von der Lehrperson freigegebenen Laborumgebung stattfinden. Ein echtes Schadsoftware-Beispiel darf nicht auf einem privaten oder produktiven Rechner geöffnet werden. Es darf keine Verbindung zu Schul-, Heim- oder Unternehmensnetzwerken hergestellt und kein Schadprogramm weitergegeben werden.</p>
+    <ol>
+      <li>Zweck, Laborumgebung und Sicherheitsvorkehrungen beschreiben.</li>
+      <li>Nur freigegebene, nicht ausführbare Informationen oder vorbereitete Laborartefakte untersuchen.</li>
+      <li>Beobachtungen mit Zeitpunkt, Screenshot und kurzer Erklärung festhalten.</li>
+      <li>Beobachtungen von Vermutungen unterscheiden.</li>
+      <li>Nach der Untersuchung die Umgebung nach Anweisung zurücksetzen.</li>
+    </ol>
+
+    <h2>Praktischer Teil – eigene Beobachtungen</h2>
+    <p>In diese Tabelle dürfen nur tatsächlich durchgeführte Schritte eingetragen werden.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Aufgabenschritt</th><th>Tatsächlicher Versuch und Umgebung</th><th>Beobachtung / Ergebnis</th><th>Screenshot oder Beleg</th></tr></thead>
+        <tbody>
+          <tr><td>[Aufgabenschritt 1 ergänzen]</td><td>[Nur tatsächlich durchgeführte Schritte]</td><td>[Ergebnis oder „nicht durchgeführt“]</td><td>[Dateiname oder „keiner“]</td></tr>
+          <tr><td>[Aufgabenschritt 2 ergänzen]</td><td>[Nur tatsächlich durchgeführte Schritte]</td><td>[Ergebnis oder „nicht durchgeführt“]</td><td>[Dateiname oder „keiner“]</td></tr>
+          <tr><td>[Aufgabenschritt 3 ergänzen]</td><td>[Nur tatsächlich durchgeführte Schritte]</td><td>[Ergebnis oder „nicht durchgeführt“]</td><td>[Dateiname oder „keiner“]</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Auswertung</h3>
+    <ul>
+      <li><strong>Was konnte ich beobachten?</strong> [Eigene Beobachtung ergänzen]</li>
+      <li><strong>Was konnte ich nicht feststellen?</strong> [Grenzen und nicht durchgeführte Schritte ergänzen]</li>
+      <li><strong>Welche Sicherheitsmaßnahmen waren wichtig?</strong> [Eigene Antwort ergänzen]</li>
+    </ul>
+
+    <h2>Schutzmaßnahmen</h2>
+    <ul>
+      <li>Regelmäßige, getestete und vom Netz getrennte Backups nach dem 3-2-1-Prinzip.</li>
+      <li>Betriebssysteme und Anwendungen zeitnah aktualisieren.</li>
+      <li>Mehr-Faktor-Authentifizierung und starke, individuelle Zugangsdaten verwenden.</li>
+      <li>Zugriffsrechte auf das notwendige Minimum beschränken.</li>
+      <li>E-Mail-Anhänge und Links kritisch behandeln und Mitarbeitende sensibilisieren.</li>
+      <li>Endgeräteschutz, zentrale Protokollierung und Alarmierung einsetzen.</li>
+      <li>Netzwerke segmentieren, um eine weitere Ausbreitung zu erschweren.</li>
+      <li>Wiederherstellungs- und Notfallpläne regelmäßig testen.</li>
+    </ul>
+
+    <h2>Verhalten bei einem vermuteten Vorfall</h2>
+    <ol>
+      <li>Betroffene Geräte nach dem internen Notfallplan vom Netzwerk trennen; nicht eigenmächtig ausschalten, wenn dadurch wichtige Beweise verloren gehen könnten.</li>
+      <li>IT-Sicherheitsverantwortliche oder die Lehrperson sofort informieren.</li>
+      <li>Keine Erpressernachricht beantworten und keine Zahlung ohne zuständige Fachberatung veranlassen.</li>
+      <li>Zeitpunkt, betroffene Systeme und sichtbare Meldungen dokumentieren, ohne Dateien zu verändern.</li>
+      <li>Wiederherstellung erst nach Eindämmung und Prüfung aus sauberen Backups durchführen.</li>
+    </ol>
+
+    <h2>Fazit</h2>
+    <p>Ryuk zeigt, dass Ransomware nicht nur einzelne Dateien, sondern ganze Organisationen und gemeinsam genutzte Ressourcen beeinträchtigen kann. Besonders wichtig sind Vorbeugung, getestete Offline-Backups, eingeschränkte Berechtigungen und ein klarer Notfallplan. Eine sichere Analyse muss in einer kontrollierten Laborumgebung stattfinden. Die praktischen Ergebnisse sind nach dem eigenen Versuch zu ergänzen.</p>
+
+    <h2>Quellen</h2>
+    <ul>
+      <li><a href="https://www.franzmatejka.at/htl/doc/ITSI/lab/ransom_ryuk/01_ryuk.html" target="_blank" rel="noopener">Aufgabenstellung: Ryuk-Labor</a></li>
+      <li><a href="https://www.franzmatejka.at/htl/doc/ITSI_3/abgaben.html" target="_blank" rel="noopener">Abgabehinweise ITSI 3</a></li>
+      <li><a href="https://www.cisa.gov/stopransomware" target="_blank" rel="noopener">CISA – StopRansomware</a></li>
+      <li><a href="https://attack.mitre.org/software/S0446/" target="_blank" rel="noopener">MITRE ATT&amp;CK – Ryuk (S0446)</a></li>
+    </ul>
+  </article></main>
+
+  <footer>ITSE-Labor · Arbeitsbericht Ryuk</footer>
+</body>
 </html>
