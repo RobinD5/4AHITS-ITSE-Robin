@@ -51,9 +51,27 @@ Ping benutzt das ICMP-Protokoll (Internet Control Message Protocol) – beziehun
 
 ## ping skript 2.2
 
+```bash
+#!/bin/bash
+
+for i in {1..254}
+do
+    if ping -c 1 -W 1 192.168.1.$i >/dev/null 2>&1; then
+        echo "192.168.1.$i ist erreichbar"
+    fi
+done
+```
+
+![pingskript](hostdiscovery3.png)
+
+-----
+
+##  ping skript Erweiterungen 2.3 
+
 
 
 
 ### Quellen
 
 [Linux man page - ping](https://linux.die.net/man/8/ping) <br>
+[Linux Thread zu pingchecks](https://www.linuxquestions.org/questions/linux-newbie-8/check-if-ping-is-successful-4175605959/#google_vignette) <br>
