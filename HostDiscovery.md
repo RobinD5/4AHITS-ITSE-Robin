@@ -42,9 +42,15 @@ ping -i (wie viele Sekunden bis zu nächsten Ping)
 
 - -t TTL (Time To Live) festlegen
 
+
+Welches Protokol benutzt ping?
+
+Ping benutzt das ICMP-Protokoll (Internet Control Message Protocol) – beziehungsweise ICMPv6 bei IPv6 und als Nachrichtentyp eine Echo Request (Anfrage) und Echo Reply (Antwort).
+
 ------
 
 ## ping skript 2.2
+
 
 
 
