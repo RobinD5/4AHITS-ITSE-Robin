@@ -107,6 +107,6 @@ Nmap kennt den Hersteller anhand der MAC-Adresse weil die ersten 3 Bytes von der
 
 [Linux man page - ping](https://linux.die.net/man/8/ping) <br>
 [Linux Thread zu pingchecks](https://www.linuxquestions.org/questions/linux-newbie-8/check-if-ping-is-successful-4175605959/#google_vignette) <br>
-[nmap](https://nmap.org/book/nse.html) <br>
-[nmap man page](https://linux.die.net/man/1/nmap) <br>
+[nmap homepage](https://nmap.org/book/nse.html) <br>
+[nmap linux man page](https://linux.die.net/man/1/nmap) <br>
 KI für Recherche zu Befehlen wie: time , &
