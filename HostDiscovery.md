@@ -89,11 +89,24 @@ time {
 
 -----
 
+## host discovery 2.4
 
+Grundlegende Anwendungen nmap
 
+- Nmap (Network Mapper) ist ein Opensource Programm zur schnellen Untersuchung von Netzwerken. Es wird verwendet, um aktive Geräte in einem Netzwerk zu finden und Informationen über diese Geräte zu sammeln. Bei Host Discovery sucht Nmap nach allen erreichbaren Geräten innerhalb eines bestimmten IP-Adressbereichs.
+
+Ermittle alle aktiven Hosts im Subnetz
+
+![nmaptest](hostdiscovery5.png)
+
+Nmap liefert dass 4 aktive Hosts gefunden wurden und deren MAC-Adressen sowie Hersteller und wie lange der scan dauerte
+Nmap kennt den Hersteller anhand der MAC-Adresse weil die ersten 3 Bytes von der MAC-Adresse dienen als Herstellerkennung.
 
 -----
 ### Quellen
 
 [Linux man page - ping](https://linux.die.net/man/8/ping) <br>
 [Linux Thread zu pingchecks](https://www.linuxquestions.org/questions/linux-newbie-8/check-if-ping-is-successful-4175605959/#google_vignette) <br>
+[nmap](https://nmap.org/book/nse.html) <br>
+[nmap man page](https://linux.die.net/man/1/nmap) <br>
+KI für Recherche zu Befehlen wie: time , &
