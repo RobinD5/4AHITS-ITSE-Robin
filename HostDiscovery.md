@@ -68,9 +68,31 @@ done
 
 ##  ping skript Erweiterungen 2.3 
 
+```bash
+#!/bin/bash
+
+time {
+    for i in {1..254}
+    do
+        (
+            if ping -c 1 -W 1 192.168.1.$i > /dev/null 2>&1; then
+                echo "Host aktiv: 192.168.1.$i"
+            fi
+        ) &
+    done
+
+    wait
+}
+```
+
+![pingskripterw](hostdiscovery4.png)
+
+-----
 
 
 
+
+-----
 ### Quellen
 
 [Linux man page - ping](https://linux.die.net/man/8/ping) <br>
