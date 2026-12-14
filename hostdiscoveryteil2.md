@@ -78,5 +78,5 @@ Es gibt mehrere Wege wie eine Firewall gegen DDoS Angriffe vorgeht.
 [nmap linux man page](https://linux.die.net/man/1/nmap) <br>
 [arp linux man page](https://man7.org/linux/man-pages/man8/arp.8.html) <br>
 [icmp linux man page](https://man7.org/linux/man-pages/man7/icmp.7.html) <br>
-[Cloudflare Firewall ICMP Abwehr](https://www.cloudflare.com/de-de/learning/ddos/ping-icmp-flood-ddos-attack/) <br>
+[Cloudflare Firewall DDoS Abwehr](https://www.cloudflare.com/de-de/learning/ddos/ping-icmp-flood-ddos-attack/) <br>
 KI zur Recherche für Übung 2.6 Alternativen (aber auch man pages benutzt)
