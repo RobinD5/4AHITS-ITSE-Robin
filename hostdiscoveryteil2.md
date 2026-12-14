@@ -42,7 +42,7 @@ Weil der ignore Befehl nur ICMP(Ping Requests) ignoriert aber nmap benutzt ARP a
 
 ------
 
-## Übung 2.6 Alternativen
+## Übung 2.6 (Alternativen)
 
 | **Tool** | **Was macht es?** | **Grundlage** |
 |---|---|---|
@@ -64,7 +64,7 @@ Kann scheitern wenn der Rechner pings blockiert
 
 -----
 
-## Übung 2.7 Firewall
+## Übung 2.7 (Firewall)
 
 Es gibt mehrere Wege wie eine Firewall gegen DDoS Angriffe vorgeht.
 - Rate Limiting (Druchsatzbegrenzung) eine Firewall erlaubt nur eine begrenzte ANzahl an ICMP-Paketen pro Sekunde
@@ -80,3 +80,4 @@ Es gibt mehrere Wege wie eine Firewall gegen DDoS Angriffe vorgeht.
 [icmp linux man page](https://man7.org/linux/man-pages/man7/icmp.7.html) <br>
 [Cloudflare Firewall DDoS Abwehr](https://www.cloudflare.com/de-de/learning/ddos/ping-icmp-flood-ddos-attack/) <br>
 KI zur Recherche für Übung 2.6 Alternativen (aber auch man pages benutzt)
+
