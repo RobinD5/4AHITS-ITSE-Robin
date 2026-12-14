@@ -19,6 +19,24 @@ sudo nmap -sn 192.168.1.0/24
 ```
 ![subnetscan](2hostdiscovery2.png)
 
+Zeichne den Scan mit Wireshark auf. Welche Pakete verschickt nmap?
+
+nmap verschickt arp Pakete (ARP Request & ARP Reply)
+z.B.: Who has 192.168.1.254? Tell 192.168.1.52
+      192.168.1.254 is at 1c:df:0f:ca:41:01
+
+![wireshark](2hostdiscovery3.png)
+
+Wiederhole den Scan ohne sudo und vergleiche die verschickten Pakete
+
+Pakete sehen eigentlich gleich aus:
+
+![wireshark](2hostdiscovery4.png)
+
+Erkläre, warum nmap den Host trotz ignorierter Pings findet.
+
+Weil der ignore Befehl nur ICMP(Ping Requests) ignoriert aber nmap benutzt ARP also antwortet Metasploitable trotzdem darauf.
+
 <br>
 
 ------
