@@ -28,13 +28,13 @@ z.B.: Who has 192.168.1.254? Tell 192.168.1.52
 
 ![wireshark](2hostdiscovery3.png)
 
-Wiederhole den Scan ohne sudo und vergleiche die verschickten Pakete
+Wiederhole den Scan ohne sudo und vergleiche die verschickten Pakete:
 
 Pakete sehen eigentlich gleich aus:
 
 ![wireshark](2hostdiscovery4.png)
 
-Erkläre, warum nmap den Host trotz ignorierter Pings findet.
+Erkläre, warum nmap den Host trotz ignorierter Pings findet:
 
 Weil der ignore Befehl nur ICMP(Ping Requests) ignoriert aber nmap benutzt ARP also antwortet Metasploitable trotzdem darauf.
 
@@ -44,10 +44,29 @@ Weil der ignore Befehl nur ICMP(Ping Requests) ignoriert aber nmap benutzt ARP a
 
 ## Übung 2.6 Alternativen
 
+| **Tool** | **Was macht es?** | **Grundlage** |
+|---|---|---|
+| `arp-scan` | Findet Geräte im lokalen Netzwerk. | ARP |
+| `netdiscover` | Erkennt aktive Netzwerkgeräte. | ARP |
+| `fping` | Prüft mehrere Hosts gleichzeitig. | ICMP |
+| `arping` | Prüft eine bestimmte IP-Adresse. | ARP |
+| `ip neigh` | Zeigt bekannte Nachbargeräte an. | ARP-Tabelle |
+
+### Unterschiede ARP & ICMP:
+
+ARP:
+Es wird verwendet, um zu einer IP-Adresse die zugehörige MAC-Adresse herauszufinden (ARP Request -> ARP Reply).
+Wenn die befragte IP antwortet weiß der Host also, dass das Ziel im Netzwerk ist.
+
+ICMP:
+Wird z.B. für ping verwendet sendet eine Echo Request -> Echo Reply
+Kann scheitern wenn der Rechner pings blockiert
 
 -----
 ### Quellen
 
 [nmap homepage](https://nmap.org/book/nse.html) <br>
 [nmap linux man page](https://linux.die.net/man/1/nmap) <br>
-KI zur Recherche für Übung 2.6 Alternativen
+[arp linux man page](https://man7.org/linux/man-pages/man8/arp.8.html) <br>
+[icmp linux man page](https://man7.org/linux/man-pages/man7/icmp.7.html) <br>
+KI zur Recherche für Übung 2.6 Alternativen (aber auch man pages benutzt)
