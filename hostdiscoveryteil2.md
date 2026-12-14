@@ -63,10 +63,20 @@ Wird z.B. für ping verwendet sendet eine Echo Request -> Echo Reply
 Kann scheitern wenn der Rechner pings blockiert
 
 -----
+
+## Übung 2.7 Firewall
+
+Es gibt mehrere Wege wie eine Firewall gegen DDoS Angriffe vorgeht.
+- Rate Limiting (Druchsatzbegrenzung) eine Firewall erlaubt nur eine begrenzte ANzahl an ICMP-Paketen pro Sekunde
+- Übergroße Pakete filtern damit Overflow oder Abstürze verhindert werden
+- ICMP-Requests blockieren sodass das Gerät garnicht antworten muss wenn es die pings garnicht bekommt
+
+-----
 ### Quellen
 
 [nmap homepage](https://nmap.org/book/nse.html) <br>
 [nmap linux man page](https://linux.die.net/man/1/nmap) <br>
 [arp linux man page](https://man7.org/linux/man-pages/man8/arp.8.html) <br>
 [icmp linux man page](https://man7.org/linux/man-pages/man7/icmp.7.html) <br>
+[Cloudflare Firewall ICMP Abwehr](https://www.cloudflare.com/de-de/learning/ddos/ping-icmp-flood-ddos-attack/) <br>
 KI zur Recherche für Übung 2.6 Alternativen (aber auch man pages benutzt)
