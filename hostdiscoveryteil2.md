@@ -2,6 +2,7 @@
 # Host Discovery Teil 2
 ## Arbeitsbericht ITSE-Labor
 ## 4AHITS Robin Dicker 14.12.2026
+## [Aufgabenstellung](https://www.franzmatejka.at/htl/doc/ITSI_4/itsi4-lab/01_pingscan.html)
 ------
 
 ## Übung 2.5 (Host Discovery mit ARP)
@@ -41,3 +42,12 @@ Weil der ignore Befehl nur ICMP(Ping Requests) ignoriert aber nmap benutzt ARP a
 
 ------
 
+## Übung 2.6 Alternativen
+
+
+-----
+### Quellen
+
+[nmap homepage](https://nmap.org/book/nse.html) <br>
+[nmap linux man page](https://linux.die.net/man/1/nmap) <br>
+KI zur Recherche für Übung 2.6 Alternativen
